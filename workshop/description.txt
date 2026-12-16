@@ -1,0 +1,33 @@
+[h1]Turn tangled behaviors into readable ones[/h1]
+Press [b]Ctrl+L[/b] and your whole behavior is laid out cleanly. Then route the lines around your nodes, shape them by hand, and put a labelled frame around every part.
+
+[h2]What you get[/h2]
+[list]
+[*][b]Tidy up:[/b] align the selected nodes, or the whole behavior if nothing is selected. Branches are laid out as a tree.
+[*][b]Vertical alignment:[/b] stack nodes in a column, for example parameter events that lead to the same flow.
+[*][b]Right-angled lines:[/b] they go around nodes by themselves and keep a distance from each other.
+[*][b]Editable lines:[/b] drag a line to add a point, bend it with the handles, double-click to reset it.
+[*][b]Groups:[/b] frames with a name and one of six colors. Drag the title to move the whole group.
+[*][b]Your spacing:[/b] set the horizontal and vertical gaps in the options.
+[/list]
+
+[h2]Shortcuts[/h2]
+[table]
+[tr][th]Key[/th][th]Action[/th][/tr]
+[tr][td]Ctrl+L[/td][td]Tidy up the selection or everything[/td][/tr]
+[tr][td]Ctrl+Shift+L[/td][td]Align the selection vertically[/td][/tr]
+[tr][td]Ctrl+K[/td][td]Switch between curved and right-angled lines[/td][/tr]
+[tr][td]Ctrl+G[/td][td]Group or ungroup[/td][/tr]
+[tr][td]Ctrl+Z[/td][td]Undo[/td][/tr]
+[/table]
+Everything is also available as buttons in the top-right corner of the Behavior Editor. The cogwheel opens the options.
+
+[h2]Good to know[/h2]
+[list]
+[*]Only the look of your behaviors changes, never their logic.
+[*]Lines and groups are saved inside the behavior and are kept when you copy nodes.
+[*]Without the mod, your behaviors still open and show the normal lines.
+[/list]
+
+Found a bug or have an idea? Leave a comment. Vertical alignment and the Switch fix in this version came from your comments.
+If the mod saves you time, a thumbs up helps other players find it.

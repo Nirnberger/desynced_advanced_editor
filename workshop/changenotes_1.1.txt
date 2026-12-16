@@ -1,0 +1,10 @@
+[b]Version 1.1[/b]
+[list]
+[*]Fixed: error when aligning a Switch instruction
+[*]New: vertical alignment (Ctrl+Shift+L)
+[*]New: tidy up the whole behavior with nothing selected (Ctrl+L)
+[*]New: right-angled lines that go around nodes (Ctrl+K)
+[*]New: editable lines with extra points and curve handles
+[*]New: named, colored groups (Ctrl+G)
+[*]New: keyboard shortcuts and an option to reset line points when aligning
+[/list]

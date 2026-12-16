@@ -1,10 +1,10 @@
 {
   "id": "AdvancedCodingTools",
   "name": "AdvancedCodingTools",
-  "version_name": "1.0",
-  "version_code": 1,
+  "version_name": "1.1",
+  "version_code": 2,
   "author": "Philipp",
-  "description": "Quality Of Life editor extension for easy formating",
+  "description": "Quality of life behavior editor extension: horizontal, tree and vertical alignment of nodes, tidy up everything with one click, editable connection lines (curves or right-angled, avoiding nodes), colored node groups",
   "packages": {
     "Data": {
       "name": "Data",
