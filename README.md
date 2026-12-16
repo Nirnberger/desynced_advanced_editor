@@ -40,3 +40,7 @@ Clone the repository into `Desynced/Content/mods/AdvancedCodingTools` inside the
 | `workshop/` | Images and texts of the Workshop page |
 
 Set `DEBUG = true` in `ui.lua` to run the geometry self test on every reload. The result is printed to the game console.
+
+## License
+
+[MIT](LICENSE)
