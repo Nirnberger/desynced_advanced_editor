@@ -24,7 +24,7 @@ local SNAP <const> = 10
 local MAX_LINES <const> = 150  -- no handles when more lines than this are selected
 
 local SEARCH_STEPS <const> = 15000 -- path finding work per frame, remaining lines are done in the next frames
-local LIVE_STEPS <const> = 3000    -- the same while a group is dragged, remaining lines ignore nodes until it is dropped
+local LIVE_STEPS <const> = 3000    -- the same while nodes are dragged, remaining lines ignore nodes until it is dropped
 local PIN_SIZE <const> = 7      -- same as PINSZ in Main/ui/Program.lua
 local GRAB <const> = 8         -- how close to a line a click has to be
 local DOUBLE_CLICK <const> = 0.4
@@ -355,7 +355,7 @@ local function is_ortho(self, rec)
     return self.code.act_ortho and true or false
 end
 
--- While a group is dragged its nodes are no children of the graph, self.act_live knows where they are:
+-- While nodes are dragged they are no children of the graph, self.act_live knows where they are:
 -- { nodes = all nodes by index, moving = { [inst_idx] = { x, y } }, pins, lines, dx, dy }
 local function node_at(self, idx)
     return (self.act_live and self.act_live.nodes or self.graph)[idx]
@@ -532,7 +532,7 @@ local function layout_lines(self)
     self.act_lines, self.act_obstacles, self.act_pending = lines, obstacles, pending
 end
 
--- Pins, lines and frames stay where they are while the game drags nodes. For groups they are moved along.
+-- Pins, lines and frames stay where they are while the game drags nodes, so they are moved along here.
 -- nodes: copy of the graph's children, made before the drag started
 local function begin_live(self, nodes, visual)
     local live = { nodes = nodes, moving = {}, pins = {}, lines = {}, dx = 0, dy = 0, visual = visual }
@@ -560,6 +560,10 @@ local function begin_live(self, nodes, visual)
     end
 end
 
+local function move_live_pins(self, dx, dy)
+    for _, p in ipairs(self.act_live.pins) do self.draw:SetCircle(p[1], p[2] + dx, p[3] + dy, p[4], p[5]) end
+end
+
 -- Returns true if the dragged nodes have moved since the last call
 local function update_live(self)
     local live = self.act_live
@@ -571,7 +575,7 @@ local function update_live(self)
     if abs(dx - live.dx) < 0.5 and abs(dy - live.dy) < 0.5 then return false end
     live.dx, live.dy = dx, dy
 
-    for _, p in ipairs(live.pins) do self.draw:SetCircle(p[1], p[2] + dx, p[3] + dy, p[4], p[5]) end
+    move_live_pins(self, dx, dy)
     local obstacles, stats = collect_obstacles(self), { steps = 0 }
     for _, entry in ipairs(live.lines) do
         local line = get_line(self, entry.pin)
@@ -1053,7 +1057,6 @@ package.lines = {
     toggle_mode = toggle_mode,
     node_at = node_at,
     node_rect = node_rect,
-    begin_live = begin_live,
     update_live = update_live,
 
     PAN_MARKER = "<Draw id=drawdrag/>",
@@ -1066,7 +1069,7 @@ package.lines = {
 
         -- wrap the original functions only once, also across hot reloads
         for _, name in ipairs({ "Refresh", "ModifySelection", "every_frame_update", "graph_on_mouse_button_down",
-            "graph_on_drag_start", "graph_on_drop", "graph_on_drag_cancel" }) do
+            "graph_on_drag_start", "graph_on_drop", "graph_on_drag_cancel", "node_on_drag_start", "graph_on_drag_over" }) do
             local key = "act_orig_" .. name
             if not cls[key] then cls[key] = cls[name] end
         end
@@ -1099,6 +1102,23 @@ package.lines = {
                 return begin_drag(self, press.line, "add", press.section, press.x, press.y)
             end
             return cls.act_orig_graph_on_drag_start(self, pan, is_click_drag, ...)
+        end
+
+        cls.node_on_drag_start = function(self, node, ...)
+            local nodes = {}
+            for i, n in ipairs(self.graph) do nodes[i] = n end
+            local visual, no_animation = cls.act_orig_node_on_drag_start(self, node, ...)
+            if visual and visual.program_drag_node then begin_live(self, nodes, visual) end -- not when copying with Ctrl
+            return visual, no_animation
+        end
+
+        -- the game looks for the closest pin to connect to and expects the pins of dragged nodes at their old place
+        cls.graph_on_drag_over = function(self, ...)
+            local live = self.act_live
+            if live then move_live_pins(self, 0, 0) end
+            local res = cls.act_orig_graph_on_drag_over(self, ...)
+            if live then move_live_pins(self, live.dx, live.dy) end
+            return res
         end
 
         cls.graph_on_drop = function(self, pan, payload, visual, ...)

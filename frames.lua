@@ -207,13 +207,8 @@ package.frames = {
             local node
             each_member(self, w.act_id, function(_, inst_idx) node = node or self.graph[inst_idx] end)
             if not node then return end
-            local nodes = {}
-            for i, n in ipairs(self.graph) do nodes[i] = n end
             local visual, no_animation = self:node_on_drag_start(node)
-            if visual then
-                visual.act_group_drag = true
-                if visual.program_drag_node then package.lines.begin_live(self, nodes, visual) end -- not when copying with Ctrl
-            end
+            if visual then visual.act_group_drag = true end
             return visual, no_animation
         end
         -- dropping a group outside of the editor puts it back, nodes would be deleted there
